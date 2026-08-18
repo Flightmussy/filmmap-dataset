@@ -66,6 +66,12 @@ Built from **[Wikidata](https://www.wikidata.org)** (CC0), deterministically: no
 
 Coverage is uneven and the site says so rather than hiding it: **3,906 productions on the atlas cannot be placed at all**, and they are published as a work list at [thefilmmap.com/gaps/](https://thefilmmap.com/gaps/), split by whether the Wikipedia article already names the place (a one minute Wikidata edit) or whether only a country is recorded.
 
+## Mirrors
+
+- GitHub (this repository, the uncompressed GeoJSON included): https://github.com/Flightmussy/filmmap-dataset
+- Hugging Face: https://huggingface.co/datasets/Flightmussy/filming-locations-of-the-world (the GeoJSON is gzipped there)
+- Live MCP server over the same data, no key: https://thefilmmap.com/mcp ([source](https://github.com/Flightmussy/filmmap-mcp))
+
 ## Licence
 
 The factual records here are **CC0 1.0** and the arrangement adds no claim on top. Photographs live on Wikimedia Commons under their own terms and are linked, not bundled. A credit is welcome and not required.

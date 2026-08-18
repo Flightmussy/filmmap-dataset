@@ -1,5 +1,7 @@
 # Filming Locations of the World — 15,272 places, 12,762 productions
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22000629.svg)](https://doi.org/10.5281/zenodo.22000629)
+
 Where films, television series, video games, anime and manga were actually made, as one open dataset: **15,272 real places across 161 countries**, joined to the **12,762 productions** recorded at them.
 
 This is the exact dataset behind **[FilmMap](https://thefilmmap.com)**, a free interactive map of every one of them.
@@ -70,6 +72,8 @@ Coverage is uneven and the site says so rather than hiding it: **3,906 productio
 
 - GitHub (this repository, the uncompressed GeoJSON included): https://github.com/Flightmussy/filmmap-dataset
 - Hugging Face: https://huggingface.co/datasets/Flightmussy/filming-locations-of-the-world (the GeoJSON is gzipped there)
+- Kaggle: https://www.kaggle.com/datasets/flightmussy/filming-locations-of-the-world
+- **Citable DOI (Zenodo): [10.5281/zenodo.22000628](https://doi.org/10.5281/zenodo.22000628)** (resolves to the latest version)
 - Live MCP server over the same data, no key: https://thefilmmap.com/mcp ([source](https://github.com/Flightmussy/filmmap-mcp))
 
 ## Licence

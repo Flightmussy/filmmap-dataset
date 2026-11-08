@@ -6,7 +6,7 @@ Where films and television series were actually shot, and where video games, ani
 
 This is the dataset behind **[Movie Scene Map](https://moviescenemap.com)** (called FilmMap until 1 September 2026), a free interactive map of every one of them.
 
-**This repository is a snapshot: the files here are the release of 18 August 2026 (15,272 places across 161 countries, 12,762 productions).** The site rebuilds the same files with every release, and the atlas has grown since; the current files are always at the dataset page below, in the same columns.
+**This repository is a snapshot: the files here are the release of 8 November 2026 (37,350 places across 181 countries; 37,259 productions: 30,703 films, 3,614 series, 2,164 video games, 398 anime and 380 manga).** The site rebuilds the same files with every deploy, so the atlas moves on between snapshots; the current files are always at the dataset page below, in the same columns.
 
 - 🗺️ Interactive map: https://moviescenemap.com
 - 📄 Dataset page and current downloads: https://moviescenemap.com/data/
@@ -21,6 +21,8 @@ This is the dataset behind **[Movie Scene Map](https://moviescenemap.com)** (cal
 | `filming-locations.csv` | CSV (UTF-8, header row) | The same places, flat |
 | `productions.csv` | CSV (UTF-8, header row) | One row per production, with the places it is attached to |
 
+Two more files are published live and are deliberately not in this repository: `atlas-compact.json`, the site's own columnar wire format that the MCP server reads (CC0, the same facts as the three files above in one document), and `paris-permit-pins.csv`, the pins built from the City of Paris filming permits, which Paris publishes under the ODbL and which therefore cannot be bundled into a CC0 snapshot.
+
 ## Fields — `filming-locations`
 
 | Field | Description |
@@ -33,12 +35,14 @@ This is the dataset behind **[Movie Scene Map](https://moviescenemap.com)** (cal
 | `latitude`, `longitude` | WGS84 coordinates |
 | `fame_rank`, `fame_tier` | Global rank and its band (`iconic`, `renowned`, `notable`, `deepcut`), driven by the most widely covered production made there rather than by the place itself |
 | `productions` | Productions attached by a Wikidata statement |
-| `wiki_productions` | Productions attached only by a place named in their English Wikipedia article, a separate, weaker stream, never merged into `productions` |
+| `wiki_productions` | Productions attached only by a place named in their Wikipedia articles, in English and twenty-six other languages, or by a setting category Wikipedia files them under: a separate, weaker stream, never merged into `productions` |
 | `modelled_for`, `top_modelled` | Drawn works whose setting was modelled on this place, and the best known of them. Nothing was filmed at these and no story happens in them |
 | `set_only` | `true` when every production here is *set* here rather than filmed here |
 | `top_productions` | The best known productions at the place, semicolon separated |
 | `description` | The place's own one-line Wikidata description |
 | `wikipedia`, `wikidata`, `image`, `image_page`, `url` | Source links, the Commons photograph, and the place's page on moviescenemap.com |
+| `image_by`, `image_licence`, `image_licence_url` | The photographer or uploader credited on Wikimedia Commons, the photograph's licence and its deed. Most Commons licences make naming the author a condition of reusing the picture. Appended 2026-08-21; empty where the place has no photograph |
+| `verified_productions`, `top_verified` | Productions a published source puts here (a national film archive, a city's filming permits, a named publication), and the best known of them. A third stream, never part of `productions` or `wiki_productions`. Appended 2026-09-23 |
 
 ## Fields — `productions`
 
@@ -46,7 +50,7 @@ This is the dataset behind **[Movie Scene Map](https://moviescenemap.com)** (cal
 |---|---|
 | `qid`, `name`, `kind` | Wikidata item, title, and one of `film`, `tv`, `game`, `anime`, `manga` |
 | `year`, `end_year`, `years` | Release year, the year a run ended, and the display form |
-| `relation` | **`filmed at` or `set in`**, see the warning below. This column is the difference between a fact and a false claim |
+| `relation` | **`filmed at` or `set in`**, see the warning below. This column is the difference between a fact and a false claim. A third value, `set in, per its source work`, marks the 58 adaptations whose places come from the book they adapt (see `source_work`); a consumer filtering on `set in` alone does not see them, which is the intended default |
 | `source_work`, `source_work_wikipedia` | For an adaptation placed by its source novel's setting, the work that claim comes from |
 | `series` | Film series or franchise |
 | `sitelinks` | Wikipedia language editions covering the production, the fame proxy used throughout |
@@ -54,8 +58,9 @@ This is the dataset behind **[Movie Scene Map](https://moviescenemap.com)** (cal
 | `wiki_places`, `wiki_place_slugs` | Places attached only by the production's Wikipedia article |
 | `wiki_evidence_url`, `wiki_evidence_source` | The article, and what exactly was read from it: a named section, or a setting category its editors filed it under |
 | `countries_only` | Countries recorded for a production too coarsely to pin |
-| `countries_only_per_wikipedia` | The same claim from the production's Wikipedia article (current downloads only; not in this snapshot) |
-| `description`, `wikipedia`, `wikidata`, `url` | Source links and the production's page on moviescenemap.com |
+| `countries_only_per_wikipedia` | The same claim from the production's Wikipedia article: countries and states it names as where the shoot went, with nothing finer inside them. Never merged into `countries_only` |
+| `description`, `wikipedia`, `wikidata`, `url` | Source links and the production's page on moviescenemap.com (`url` is empty for productions below the page threshold: they are in the map and in this file, but have no page of their own) |
+| `verified_places`, `verified_place_slugs`, `verified_source_urls` | The places a published source puts this production at, and for each, in the same order, the page that says so. No quotation: the words are the publisher's and this file is CC0. Appended 2026-09-23 |
 
 ## Three things to read before you use it
 
@@ -63,11 +68,11 @@ This is the dataset behind **[Movie Scene Map](https://moviescenemap.com)** (cal
 
 **A place is not a scene.** P915 records that a production filmed at a place and stops there. Which scene was shot where is not in the data, so it is not in these files, and it must not be inferred from them. In the same spirit, some productions are recorded only at country level: they appear with their countries and no coordinates, because that is genuinely all that is known.
 
-**Two kinds of evidence, in separate columns.** Most production-place links are Wikidata statements. Some are places named in the production's English Wikipedia *Filming* section, where the prose knows more than the statements do; those ship in their own columns and are never merged into the statement columns. Anything that reprints this data has to keep that separation or it upgrades a sentence into a database record.
+**Every kind of evidence in its own columns.** About a fifth of the links between a production and a place are Wikidata statements (22,110 in this snapshot). Most are places read from the production's own Wikipedia articles, in English and twenty-six other languages, or from the categories Wikipedia files a game, an anime or a manga under (90,965 links); those ship in their own columns (`wiki_place_slugs` on a production, `wiki_productions` on a place). The rest come from a published source, a city's filming permit or a national film archive, and carry its name (4,762 links: the Korean Film Archive, Elonet, the San Francisco and West Hollywood permits, Daejeon's provincial hall, a few publications). None is ever merged into the statement columns. Anything that reprints this data has to keep that separation or it upgrades a sentence into a database record.
 
 ## Provenance and method
 
-Built from **[Wikidata](https://www.wikidata.org)** (CC0), deterministically: no listicles are scraped and nothing is generated. Every pin traces to a statement or to a named Wikipedia section, and every card on the site links back to the item it came from, so a correction made on Wikidata lands here on the next rebuild. Claims the atlas refuses are refused by name, with the reason printed on the production's page, and the site's changelog records every such change.
+Built from **[Wikidata](https://www.wikidata.org)** (CC0), deterministically: no listicles are scraped and nothing is generated. Every pin traces to a statement, to a named Wikipedia section or category, or to a published source named in the row, and every card on the site links back to the item it came from, so a correction made on Wikidata lands here on the next rebuild. The published sources are listed with their licences on the [dataset page](https://moviescenemap.com/data/): only the two public domain permit datasets (San Francisco, West Hollywood) and the three archives that allow any use (the Korean Film Archive, Elonet, Daejeon) reach these CC0 files; permits with conditions (Chicago, Buenos Aires, Montréal) stay on the site, and Paris's ODbL pins are a file of their own. Claims the atlas refuses are refused by name, with the reason printed on the production's page, and the site's changelog records every such change.
 
 Coverage is uneven and the site says so rather than hiding it: the productions that cannot be placed at all are published as a work list at [moviescenemap.com/gaps/](https://moviescenemap.com/gaps/), split by whether the Wikipedia article already names the place (a one minute Wikidata edit) or whether only a country is recorded.
 
@@ -87,4 +92,5 @@ One thing is deliberately **not** in these files: the sentences the site quotes 
 
 ## Releases
 
+- **v1.1.0** (2026-11-08): 15,272 → 37,350 places across 181 countries (22,821 added, 743 removed), 12,762 → 37,259 productions (30,703 films, 3,614 series, 2,164 video games, 398 anime, 380 manga). Nine columns appended since v1.0.0, never reordered: on places `image_by`, `image_licence`, `image_licence_url` (2026-08-21), `verified_productions`, `top_verified` (2026-09-23); on productions `countries_only_per_wikipedia`, `verified_places`, `verified_place_slugs`, `verified_source_urls` (2026-09-23). Three evidence streams now, each in its own columns: 22,110 Wikidata statement links, 90,965 links read from Wikipedia articles in twenty-seven languages or from setting categories, and 4,762 links from published sources (the Korean Film Archive 2,811, Elonet 1,652, the San Francisco and West Hollywood filming permits 265, Daejeon 7, a few publications). 7,492 places carry a statement production, 27,522 only Wikipedia ones, 1,881 only a published source's, and 344 only works whose setting was modelled on them. `relation` has a third value, `set in, per its source work`, on 58 rows. The site is Movie Scene Map at moviescenemap.com since 1 September 2026; the MCP endpoint moved with it.
 - **v1.0.0** (2026-08-18), first published release: 15,272 places across 161 countries, 12,762 productions. 9,180 films and series, 1,870 video games, and every anime and manga beside them. The site was FilmMap at thefilmmap.com then; it is Movie Scene Map at moviescenemap.com since 1 September 2026, and every old link redirects.

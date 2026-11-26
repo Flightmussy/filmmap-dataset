@@ -10,8 +10,9 @@ This is the dataset behind **[Movie Scene Map](https://moviescenemap.com)** (cal
 
 - 🗺️ Interactive map: https://moviescenemap.com
 - 📄 Dataset page and current downloads: https://moviescenemap.com/data/
+- 📊 Picked as [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-11-24)'s dataset for the week of 24 November 2026 (a Wikidata only cut: 20,283 links between 12,134 films and series and 7,128 places)
 - 🕳️ What is missing, and how to fix it on Wikidata: https://moviescenemap.com/gaps/
-- 🤖 Live MCP server for AI agents: `https://moviescenemap.com/mcp` (Model Context Protocol, streamable HTTP, no key; tools: `where_was_it_filmed`, `what_was_filmed_here`, `search_locations`, `search_productions`, `locations_near`, `top_locations`, `list_countries`, `get_statistics`). The older `https://thefilmmap.com/mcp` keeps answering. Source: https://github.com/Flightmussy/filmmap-mcp
+- 🤖 Live MCP server for AI agents: `https://moviescenemap.com/mcp` (Model Context Protocol, streamable HTTP, no key; tools: `where_was_it_filmed`, `what_was_filmed_here`, `search_locations`, `search_productions`, `locations_near`, `top_locations`, `list_countries`, `get_statistics`). The older `https://thefilmmap.com/mcp` keeps answering. Source: https://github.com/Flightmussy/moviescenemap-mcp
 
 ## Files
 
@@ -82,7 +83,7 @@ Coverage is uneven and the site says so rather than hiding it: the productions t
 - Hugging Face: https://huggingface.co/datasets/Flightmussy/filming-locations-of-the-world (the GeoJSON is gzipped there)
 - Kaggle: https://www.kaggle.com/datasets/flightmussy/filming-locations-of-the-world
 - **Citable DOI (Zenodo): [10.5281/zenodo.22000628](https://doi.org/10.5281/zenodo.22000628)** (resolves to the latest version)
-- Live MCP server over the same data, no key: https://moviescenemap.com/mcp ([source](https://github.com/Flightmussy/filmmap-mcp))
+- Live MCP server over the same data, no key: https://moviescenemap.com/mcp ([source](https://github.com/Flightmussy/moviescenemap-mcp))
 
 ## Licence
 

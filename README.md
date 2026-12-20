@@ -22,6 +22,8 @@ This is the dataset behind **[Movie Scene Map](https://moviescenemap.com)** (cal
 | `filming-locations.csv` | CSV (UTF-8, header row) | The same places, flat |
 | `productions.csv` | CSV (UTF-8, header row) | One row per production, with the places it is attached to |
 
+A fourth file describes the three: `datapackage.json`, a [Frictionless Data Package](https://datapackage.org/) that gives every column of both tables its type and its meaning in a form a program can read.
+
 Two more files are published live and are deliberately not in this repository: `atlas-compact.json`, the site's own columnar wire format that the MCP server reads (CC0, the same facts as the three files above in one document), and `paris-permit-pins.csv`, the pins built from the City of Paris filming permits, which Paris publishes under the ODbL and which therefore cannot be bundled into a CC0 snapshot.
 
 ## Fields — `filming-locations`
@@ -70,6 +72,67 @@ Two more files are published live and are deliberately not in this repository: `
 **A place is not a scene.** P915 records that a production filmed at a place and stops there. Which scene was shot where is not in the data, so it is not in these files, and it must not be inferred from them. In the same spirit, some productions are recorded only as a country, a state or a district: they are attached to that area's own row, whose `resolution` is `region` and whose coordinates are its centre, because that is genuinely all that is known.
 
 **Every kind of evidence in its own columns.** About a quarter of the links between a production and a place are Wikidata statements (32,609 in this snapshot). Most are places read from the production's own Wikipedia articles, in English and twenty-six other languages, or from the categories Wikipedia files a game, an anime or a manga under (102,116 links); those ship in their own columns (`wiki_place_slugs` on a production, `wiki_productions` on a place). The rest come from a published source, a city's filming permit or a national film archive, and carry its name (4,898 links: the Korean Film Archive, Elonet, the San Francisco and West Hollywood permits, Daejeon's provincial hall, a few publications and sentences of Wikipedia read one by one). None is ever merged into the statement columns. Anything that reprints this data has to keep that separation or it upgrades a sentence into a database record.
+
+## Quick start
+
+The files are plain CSV and GeoJSON, so nothing needs installing beyond what you already use. Places and productions join on the slug: the last part of a place's `url` is the slug that `place_slugs`, `wiki_place_slugs` and `verified_place_slugs` list on a production.
+
+Python:
+
+```python
+import pandas as pd
+
+base = "https://raw.githubusercontent.com/Flightmussy/filmmap-dataset/main/"
+places = pd.read_csv(base + "filming-locations.csv")
+productions = pd.read_csv(base + "productions.csv", low_memory=False)
+
+# Films and series only: games, anime and manga are set at their places, not filmed there
+filmed = productions[productions["relation"] == "filmed at"]
+
+# The ten places with the most productions attached by a Wikidata statement
+print(places.nlargest(10, "productions")[["name", "country", "productions"]])
+```
+
+R:
+
+```r
+library(readr)
+
+base <- "https://raw.githubusercontent.com/Flightmussy/filmmap-dataset/main/"
+places <- read_csv(paste0(base, "filming-locations.csv"))
+productions <- read_csv(paste0(base, "productions.csv"))
+```
+
+DuckDB:
+
+```sql
+SELECT country, count(*) AS places
+FROM 'https://raw.githubusercontent.com/Flightmussy/filmmap-dataset/main/filming-locations.csv'
+WHERE resolution <> 'region'
+GROUP BY country
+ORDER BY places DESC
+LIMIT 10;
+```
+
+## How to cite
+
+Cite the DOI, which always resolves to the newest version: [10.5281/zenodo.22000628](https://doi.org/10.5281/zenodo.22000628). GitHub's "Cite this repository" button gives the same citation in APA and BibTeX from `CITATION.cff`.
+
+> Flightmussy (2026). Filming Locations of the World (v1.2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.22000628
+
+```bibtex
+@dataset{flightmussy_filming_locations_of_the_world,
+  author    = {{Flightmussy}},
+  title     = {Filming Locations of the World},
+  year      = {2026},
+  version   = {1.2.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.22000628},
+  url       = {https://doi.org/10.5281/zenodo.22000628}
+}
+```
+
+To cite one exact snapshot, use that version's own DOI: v1.2.0 is [10.5281/zenodo.25450331](https://doi.org/10.5281/zenodo.25450331). The dataset has an entry on Wikidata: [Q141383049](https://www.wikidata.org/wiki/Q141383049).
 
 ## Provenance and method
 

@@ -1,7 +1,11 @@
 {
   "title": "Filming Locations of the World: 40,786 places, 44,035 productions",
   "description": "<p>Where films, television series, video games, anime and manga were actually made, as one open dataset: 40,786 places across 192 countries, joined to the 44,035 productions recorded at them (36,495 films, 4,585 series, 2,167 video games, 408 anime, 380 manga).</p><p>Place fields: Wikidata QID, name, category, how precisely the pin locates a shoot (1,116 of the rows are a whole country, state or district, marked as such, with the centre of the area as coordinates), country, ISO 3166-1 code, WGS84 coordinates, a global fame rank and band, production counts split by evidence stream (Wikidata statements, Wikipedia articles in twenty-seven languages, published sources such as national film archives and city filming permits), the drawn works whose setting was modelled on the place, English Wikipedia URL, Commons photograph URL with its credit and licence, and the place's page URL. Production fields: QID, title, kind (film, tv, game, anime, manga), years, the places attached to it by Wikidata statement, separately by its Wikipedia article and separately by a published source (with the page that says so), what exactly was read from the article, and the countries recorded for it too coarsely to pin.</p><p>Films and series are placed by filming location (P915). Video games, anime and manga are filmed nowhere and are placed instead by narrative location (P840), where the story is set; the relation column carries that distinction on every row and reprinting the data without it publishes a false claim.</p><p>This is the exact dataset behind the free interactive map at <a href=\"https://moviescenemap.com\">moviescenemap.com</a> (FilmMap at thefilmmap.com until 1 September 2026). Documentation, downloads and a live MCP query endpoint: <a href=\"https://moviescenemap.com/data/\">moviescenemap.com/data/</a>. Built from Wikidata (CC0); photographs and Wikipedia texts referenced by URL remain under their own licences.</p>",
-  "creators": [{ "name": "Flightmussy" }],
+  "creators": [
+    {
+      "name": "Flightmussy"
+    }
+  ],
   "license": "cc-zero",
   "upload_type": "dataset",
   "access_right": "open",
@@ -18,7 +22,26 @@
     "cinema"
   ],
   "related_identifiers": [
-    { "relation": "isSupplementTo", "identifier": "https://moviescenemap.com/data/" },
-    { "relation": "isDerivedFrom", "identifier": "https://www.wikidata.org/" }
-  ]
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://moviescenemap.com/data/"
+    },
+    {
+      "relation": "isDerivedFrom",
+      "identifier": "https://www.wikidata.org/"
+    },
+    {
+      "relation": "isDescribedBy",
+      "identifier": "https://www.wikidata.org/wiki/Q141383049"
+    },
+    {
+      "relation": "isIdenticalTo",
+      "identifier": "https://huggingface.co/datasets/Flightmussy/filming-locations-of-the-world"
+    },
+    {
+      "relation": "isIdenticalTo",
+      "identifier": "https://www.kaggle.com/datasets/flightmussy/filming-locations-of-the-world"
+    }
+  ],
+  "language": "eng"
 }

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it with the DOI below. The DOI always resolves to the newest version."
+type: dataset
+title: "Filming Locations of the World"
+abstract: "Where films and television series were shot, and where video games, anime and manga are set: places with coordinates, joined to the productions recorded at them, with every kind of evidence in its own columns. The dataset behind Movie Scene Map (moviescenemap.com). Built from Wikidata, Wikipedia and published sources that allow any use."
+authors:
+  - name: "Flightmussy"
+    website: "https://studioflightmussy.com"
+version: "1.2.0"
+date-released: "2026-12-20"
+doi: "10.5281/zenodo.22000628"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.22000628"
+    description: "All versions (resolves to the newest)"
+  - type: doi
+    value: "10.5281/zenodo.25450331"
+    description: "Version 1.2.0, the snapshot of 13 December 2026"
+url: "https://moviescenemap.com/data/"
+repository: "https://github.com/Flightmussy/filmmap-dataset"
+license: "CC0-1.0"
+keywords:
+  - "filming locations"
+  - "film"
+  - "television"
+  - "video games"
+  - "anime"
+  - "manga"
+  - "geospatial"
+  - "Wikidata"
+  - "open data"

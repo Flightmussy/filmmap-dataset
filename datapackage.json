@@ -1,0 +1,371 @@
+{
+  "name": "filming-locations-of-the-world",
+  "title": "Filming Locations of the World",
+  "version": "1.2.0",
+  "description": "Where films and television series were shot, and where video games, anime and manga are set: places with coordinates, joined to the productions recorded at them. The dataset behind Movie Scene Map (moviescenemap.com).",
+  "homepage": "https://moviescenemap.com/data/",
+  "id": "https://doi.org/10.5281/zenodo.22000628",
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "Creative Commons Zero v1.0 Universal",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Flightmussy",
+      "role": "author",
+      "path": "https://studioflightmussy.com"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wikidata",
+      "path": "https://www.wikidata.org/"
+    },
+    {
+      "title": "Wikipedia (places named in articles and setting categories; facts only, no text)",
+      "path": "https://www.wikipedia.org/"
+    },
+    {
+      "title": "Published sources named row by row: film archives and city filming permits that allow any use",
+      "path": "https://moviescenemap.com/data/"
+    }
+  ],
+  "keywords": [
+    "filming locations",
+    "film",
+    "television",
+    "video games",
+    "anime",
+    "manga",
+    "geospatial",
+    "Wikidata"
+  ],
+  "resources": [
+    {
+      "name": "filming-locations",
+      "path": "filming-locations.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "One row per place (40,786 rows).",
+      "schema": {
+        "fields": [
+          {
+            "name": "qid",
+            "type": "string",
+            "description": "Wikidata item ID of the place, for example Q65 for Los Angeles: the key that joins this file to Wikidata and the wider linked data web.",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "English name of the place, from Wikidata."
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Kind of place, one of: studio, landmark, castle, palace, nature, street, square, neighbourhood, city, town, country, region."
+          },
+          {
+            "name": "category_label",
+            "type": "string",
+            "description": "Readable label of the category as the map shows it, for example Town."
+          },
+          {
+            "name": "resolution",
+            "type": "string",
+            "description": "How precisely the pin locates a shoot: exact, town or region. A region row is a whole country, state or district: its coordinates are the centre of the area and it stands for the area as a whole."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude in decimal degrees (WGS84)."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude in decimal degrees (WGS84)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country of the place, by its English name; empty where the place belongs to no country."
+          },
+          {
+            "name": "iso",
+            "type": "string",
+            "description": "Two letter ISO 3166 code of the country; empty where the place belongs to no single country."
+          },
+          {
+            "name": "fame_rank",
+            "type": "integer",
+            "description": "Global fame rank of the place, 1 being the most famous. Driven by the most widely covered production made there, not by the place itself."
+          },
+          {
+            "name": "fame_tier",
+            "type": "string",
+            "description": "Band of the fame rank: iconic, renowned or deepcut."
+          },
+          {
+            "name": "productions",
+            "type": "integer",
+            "description": "Number of productions attached to the place by a Wikidata statement: filming location (P915), or narrative location (P840) for games, anime and manga."
+          },
+          {
+            "name": "wiki_productions",
+            "type": "integer",
+            "description": "Number of productions attached only by a Wikipedia article (a named section, in English or 26 other languages) or a setting category. A weaker stream, never merged into productions."
+          },
+          {
+            "name": "modelled_for",
+            "type": "integer",
+            "description": "Number of drawn works whose setting was modelled on this place. Nothing was filmed there and no story happens there."
+          },
+          {
+            "name": "top_modelled",
+            "type": "string",
+            "description": "The best known of those drawn works, separated by semicolons."
+          },
+          {
+            "name": "set_only",
+            "type": "boolean",
+            "description": "true when every production here is set here rather than filmed here."
+          },
+          {
+            "name": "top_productions",
+            "type": "string",
+            "description": "The best known productions at the place, separated by semicolons."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "The place's own one line description from Wikidata."
+          },
+          {
+            "name": "wikipedia",
+            "type": "string",
+            "description": "English Wikipedia article about the place.",
+            "format": "uri"
+          },
+          {
+            "name": "wikidata",
+            "type": "string",
+            "description": "Wikidata page of the place.",
+            "format": "uri"
+          },
+          {
+            "name": "image",
+            "type": "string",
+            "description": "Link to the place's photograph on Wikimedia Commons, 500 pixels wide.",
+            "format": "uri"
+          },
+          {
+            "name": "image_page",
+            "type": "string",
+            "description": "The photograph's file page on Wikimedia Commons, with its full credit and licence.",
+            "format": "uri"
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "The place's page on moviescenemap.com.",
+            "format": "uri"
+          },
+          {
+            "name": "image_by",
+            "type": "string",
+            "description": "Photographer or uploader credited on Wikimedia Commons. Most Commons licences make naming the author a condition of reuse."
+          },
+          {
+            "name": "image_licence",
+            "type": "string",
+            "description": "Licence of the photograph, for example CC BY-SA 4.0."
+          },
+          {
+            "name": "image_licence_url",
+            "type": "string",
+            "description": "Link to the deed of that licence.",
+            "format": "uri"
+          },
+          {
+            "name": "verified_productions",
+            "type": "integer",
+            "description": "Number of productions a published source puts here: a national film archive, a city's filming permits or a named publication. Never part of productions or wiki_productions."
+          },
+          {
+            "name": "top_verified",
+            "type": "string",
+            "description": "The best known of those productions, separated by semicolons."
+          }
+        ],
+        "primaryKey": "qid"
+      }
+    },
+    {
+      "name": "productions",
+      "path": "productions.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "One row per production (44,035 rows).",
+      "schema": {
+        "fields": [
+          {
+            "name": "qid",
+            "type": "string",
+            "description": "Wikidata item ID of the production, for example Q23572 for Game of Thrones.",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Title of the production, from Wikidata."
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "One of film, tv, game, anime, manga."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Release year; for a series, the year its run began."
+          },
+          {
+            "name": "end_year",
+            "type": "integer",
+            "description": "The year a run ended, for a series or a film released over several years; empty otherwise."
+          },
+          {
+            "name": "years",
+            "type": "string",
+            "description": "The years as the site displays them: one year, or the first and the last year of a run."
+          },
+          {
+            "name": "relation",
+            "type": "string",
+            "description": "filmed at for films and series; set in for games, anime, manga and animated films and series, which were filmed nowhere; set in, per its source work for the adaptations placed by the setting of the work they adapt."
+          },
+          {
+            "name": "source_work",
+            "type": "string",
+            "description": "For an adaptation placed by the setting of its source work, the work that claim comes from."
+          },
+          {
+            "name": "source_work_wikipedia",
+            "type": "string",
+            "description": "Wikipedia article of that source work.",
+            "format": "uri"
+          },
+          {
+            "name": "series",
+            "type": "string",
+            "description": "Film series or franchise the production belongs to."
+          },
+          {
+            "name": "sitelinks",
+            "type": "integer",
+            "description": "Number of Wikipedia language editions covering the production, the measure of fame used throughout."
+          },
+          {
+            "name": "located_places",
+            "type": "integer",
+            "description": "Number of places attached to the production by a Wikidata statement."
+          },
+          {
+            "name": "place_slugs",
+            "type": "string",
+            "description": "Those places, as the slugs of their pages on moviescenemap.com (locations/slug/), separated by semicolons."
+          },
+          {
+            "name": "wiki_places",
+            "type": "integer",
+            "description": "Number of places attached only by the production's Wikipedia article or a setting category. A weaker stream, never merged into located_places."
+          },
+          {
+            "name": "wiki_place_slugs",
+            "type": "string",
+            "description": "Those places as slugs, separated by semicolons."
+          },
+          {
+            "name": "wiki_evidence_url",
+            "type": "string",
+            "description": "The Wikipedia article those places were read from.",
+            "format": "uri"
+          },
+          {
+            "name": "wiki_evidence_source",
+            "type": "string",
+            "description": "What exactly was read from it: a named section, or a setting category its editors filed the work under."
+          },
+          {
+            "name": "countries_only",
+            "type": "string",
+            "description": "Countries recorded for the production too coarsely to pin to a place. Since v1.2.0 a whole country, state or district is a place of its own, so this is filled on 2 rows only."
+          },
+          {
+            "name": "countries_only_per_wikipedia",
+            "type": "string",
+            "description": "Countries and states the production's Wikipedia article names as where the shoot went, with nothing finer inside them. Never merged into countries_only."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "The production's one line description from Wikidata."
+          },
+          {
+            "name": "wikipedia",
+            "type": "string",
+            "description": "English Wikipedia article about the production.",
+            "format": "uri"
+          },
+          {
+            "name": "wikidata",
+            "type": "string",
+            "description": "Wikidata page of the production.",
+            "format": "uri"
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "The production's page on moviescenemap.com; empty for productions below the page threshold.",
+            "format": "uri"
+          },
+          {
+            "name": "verified_places",
+            "type": "integer",
+            "description": "Number of places a published source puts this production at: a national film archive, a city's filming permits or a named publication."
+          },
+          {
+            "name": "verified_place_slugs",
+            "type": "string",
+            "description": "Those places as slugs, in the same form as place_slugs."
+          },
+          {
+            "name": "verified_source_urls",
+            "type": "string",
+            "description": "For each of those places, in the same order, the page that says so."
+          }
+        ],
+        "primaryKey": "qid"
+      }
+    },
+    {
+      "name": "filming-locations-geojson",
+      "path": "filming-locations.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "description": "The same places as a GeoJSON FeatureCollection, one Point per place, with every column of filming-locations.csv among its properties."
+    }
+  ]
+}

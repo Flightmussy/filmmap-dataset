@@ -50,6 +50,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
+      "bytes": 21734875,
+      "hash": "sha256:beb5bc8c9e634f02444b7de727654a3ffed4cf2b68fa473c76950d9763c9014f",
       "description": "One row per place (40,786 rows).",
       "schema": {
         "fields": [
@@ -213,6 +215,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
+      "bytes": 15236710,
+      "hash": "sha256:2f265d4c5590978f853574c0749a4a52274ba5845c58b42a57922030d722c56f",
       "description": "One row per production (44,035 rows).",
       "schema": {
         "fields": [
@@ -365,6 +369,8 @@
       "format": "geojson",
       "mediatype": "application/geo+json",
       "encoding": "utf-8",
+      "bytes": 41981643,
+      "hash": "sha256:991ed6493c38f6202f849380ef1ef17f2bcdb520adf17800837c73268491a860",
       "description": "The same places as a GeoJSON FeatureCollection, one Point per place, with every column of filming-locations.csv among its properties."
     }
   ]

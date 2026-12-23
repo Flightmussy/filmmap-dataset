@@ -26,7 +26,9 @@ A fourth file describes the three: `datapackage.json`, a [Frictionless Data Pack
 
 Two more files are published live and are deliberately not in this repository: `atlas-compact.json`, the site's own columnar wire format that the MCP server reads (CC0, the same facts as the three files above in one document), and `paris-permit-pins.csv`, the pins built from the City of Paris filming permits, which Paris publishes under the ODbL and which therefore cannot be bundled into a CC0 snapshot.
 
-## Fields — `filming-locations`
+<a name="fields--filming-locations"></a>
+
+## Fields of `filming-locations`
 
 | Field | Description |
 |---|---|
@@ -47,7 +49,9 @@ Two more files are published live and are deliberately not in this repository: `
 | `image_by`, `image_licence`, `image_licence_url` | The photographer or uploader credited on Wikimedia Commons, the photograph's licence and its deed. Most Commons licences make naming the author a condition of reusing the picture. Appended 2026-08-21; empty where the place has no photograph |
 | `verified_productions`, `top_verified` | Productions a published source puts here (a national film archive, a city's filming permits, a named publication), and the best known of them. A third stream, never part of `productions` or `wiki_productions`. Appended 2026-09-23 |
 
-## Fields — `productions`
+<a name="fields--productions"></a>
+
+## Fields of `productions`
 
 | Field | Description |
 |---|---|
@@ -150,7 +154,7 @@ Coverage is uneven and the site says so rather than hiding it: the productions t
 
 ## Licence
 
-The factual records here are **CC0 1.0** and the arrangement adds no claim on top. Photographs live on Wikimedia Commons under their own terms and are linked, not bundled. A credit is welcome and not required.
+The factual records in the three data files (identifiers, names, categories, countries, coordinates, dates, links, counts and ranks) are dedicated to the public domain under **CC0 1.0**, and the arrangement adds no claim on top. To the extent possible under law, Mr. Flightmussy, the maker of Movie Scene Map, has waived all copyright and related or neighbouring rights to them: you can copy, change, distribute and use them, also commercially, without asking. The full legal text is in [LICENSE](LICENSE). Photographs live on Wikimedia Commons under their own terms and are linked, not bundled; they and the Wikipedia articles referenced by URL are not part of the dataset. A credit is welcome and not required.
 
 One thing is deliberately **not** in these files: the sentences the site quotes to say what was shot at a place. They are verbatim English Wikipedia, which is CC BY-SA 4.0, and bundling share-alike text into a download offered as CC0 would make that offer false. They stay on the pages, in quotation marks, each linked to its article, where the licence they arrive under can be honoured.
 

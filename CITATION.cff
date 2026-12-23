@@ -4,7 +4,7 @@ type: dataset
 title: "Filming Locations of the World"
 abstract: "Where films and television series were shot, and where video games, anime and manga are set: places with coordinates, joined to the productions recorded at them, with every kind of evidence in its own columns. The dataset behind Movie Scene Map (moviescenemap.com). Built from Wikidata, Wikipedia and published sources that allow any use."
 authors:
-  - name: "Flightmussy"
+  - name: "Mr. Flightmussy"
     website: "https://studioflightmussy.com"
 version: "1.2.0"
 date-released: "2026-12-20"

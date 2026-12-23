@@ -122,11 +122,11 @@ LIMIT 10;
 
 Cite the DOI, which always resolves to the newest version: [10.5281/zenodo.22000628](https://doi.org/10.5281/zenodo.22000628). GitHub's "Cite this repository" button gives the same citation in APA and BibTeX from `CITATION.cff`.
 
-> Flightmussy (2026). Filming Locations of the World (v1.2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.22000628
+> Mr. Flightmussy (2026). Filming Locations of the World (v1.2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.22000628
 
 ```bibtex
 @dataset{flightmussy_filming_locations_of_the_world,
-  author    = {{Flightmussy}},
+  author    = {{Mr. Flightmussy}},
   title     = {Filming Locations of the World},
   year      = {2026},
   version   = {1.2.0},

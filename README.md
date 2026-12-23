@@ -138,6 +138,13 @@ Cite the DOI, which always resolves to the newest version: [10.5281/zenodo.22000
 
 To cite one exact snapshot, use that version's own DOI: v1.2.0 is [10.5281/zenodo.25450331](https://doi.org/10.5281/zenodo.25450331). The dataset has an entry on Wikidata: [Q141383049](https://www.wikidata.org/wiki/Q141383049).
 
+## Where the data is used
+
+- [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-11-24), the weekly social data project, made a cut of it the dataset of the week of 24 November 2026. One of the pieces made from it is Georgios Karamanis's interactive [The center of film](https://karaman.is/2026/11-24-tidytuesday-2026-48/_filming_locations_scrolly.html).
+- The Datasette plugin [datasette-import-from-url](https://github.com/datasette/datasette-import-from-url) uses these files as the examples in its instructions.
+
+Have you built something with the data? Open an issue here and it will be listed.
+
 ## Provenance and method
 
 Built from **[Wikidata](https://www.wikidata.org)** (CC0), deterministically: no listicles are scraped and nothing is generated. Every pin traces to a statement, to a named Wikipedia section or category, or to a published source named in the row, and every card on the site links back to the item it came from, so a correction made on Wikidata lands here on the next rebuild. The published sources are listed with their licences on the [dataset page](https://moviescenemap.com/data/): only the two public domain permit datasets (San Francisco, West Hollywood) and the three archives that allow any use (the Korean Film Archive, Elonet, Daejeon) reach these CC0 files; permits with conditions (Chicago, Buenos Aires, Montréal) stay on the site, and Paris's ODbL pins are a file of their own. Claims the atlas refuses are refused by name, with the reason printed on the production's page, and the site's changelog records every such change.
